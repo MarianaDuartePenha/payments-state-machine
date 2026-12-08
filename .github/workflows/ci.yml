@@ -29,4 +29,6 @@ jobs:
       - name: Bandit
         run: bandit -r src -ll
       - name: Auditoria de dependências
-        run: pip-audit
+        run: |
+          pip install pip-audit
+          pip-audit

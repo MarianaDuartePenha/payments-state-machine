@@ -173,13 +173,9 @@ def _dispatch(service: PaymentService, args: argparse.Namespace) -> object:
         if command == "void":
             view = service.void(VoidCommand(idempotency_key=key, payment_id=payment_id))
         elif command == "chargeback":
-            view = service.chargeback(
-                ChargebackCommand(idempotency_key=key, payment_id=payment_id)
-            )
+            view = service.chargeback(ChargebackCommand(idempotency_key=key, payment_id=payment_id))
         elif command == "settle":
-            view = service.settle(
-                SettleCommand(idempotency_key=key, payment_id=payment_id)
-            )
+            view = service.settle(SettleCommand(idempotency_key=key, payment_id=payment_id))
         else:
             view = service.close_boleto(
                 CloseBoletoCommand(idempotency_key=key, payment_id=payment_id)

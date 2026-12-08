@@ -64,9 +64,7 @@ def build_payment(
         }.get(status, 0)
     if chargeback_cents is None:
         chargeback_cents = (
-            amount_cents - refunded_cents
-            if status is PaymentStatus.CHARGEBACK
-            else 0
+            amount_cents - refunded_cents if status is PaymentStatus.CHARGEBACK else 0
         )
     if expires_at is None and status in {
         PaymentStatus.AUTHORIZED,

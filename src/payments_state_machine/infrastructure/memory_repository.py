@@ -33,10 +33,7 @@ class InMemoryPaymentRepository:
 
     def add(self, payment: Payment) -> bool:
         with self._lock:
-            if (
-                payment.payment_id in self._payments
-                or payment.idempotency_key in self._by_key
-            ):
+            if payment.payment_id in self._payments or payment.idempotency_key in self._by_key:
                 return False
             self._payments[payment.payment_id] = payment
             self._by_key[payment.idempotency_key] = payment.payment_id

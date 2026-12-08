@@ -157,19 +157,32 @@ class Payment:
     """
 
     __slots__ = (
-        "payment_id",
-        "idempotency_key",
-        "method",
-        "status",
         "amount_cents",
         "captured_cents",
-        "refunded_cents",
         "chargeback_cents",
         "created_at",
-        "updated_at",
         "expires_at",
+        "idempotency_key",
+        "method",
+        "payment_id",
+        "refunded_cents",
+        "status",
+        "updated_at",
         "version",
     )
+
+    payment_id: str
+    idempotency_key: str
+    method: PaymentMethod
+    status: PaymentStatus
+    amount_cents: int
+    captured_cents: int
+    refunded_cents: int
+    chargeback_cents: int
+    created_at: datetime
+    updated_at: datetime
+    expires_at: datetime | None
+    version: int
 
     def __init__(
         self,
@@ -419,9 +432,7 @@ class Payment:
         amount = self.refundable_cents
         if amount <= 0:
             raise AmountMustBePositiveError("nao ha valor para chargeback")
-        return self._next(
-            status=PaymentStatus.CHARGEBACK, now=now, chargeback_cents=amount
-        )
+        return self._next(status=PaymentStatus.CHARGEBACK, now=now, chargeback_cents=amount)
 
     def settle(self, now: datetime) -> Payment:
         """Liquida PIX/boleto recebido (pagamento confirmado)."""
@@ -432,9 +443,7 @@ class Payment:
             and now > self.expires_at
         ):
             raise HoldExpiredError("PIX expirado")
-        return self._next(
-            status=PaymentStatus.CAPTURED, now=now, captured_cents=self.amount_cents
-        )
+        return self._next(status=PaymentStatus.CAPTURED, now=now, captured_cents=self.amount_cents)
 
     def expire(self, now: datetime) -> Payment:
         """Expira hold/pre-autorizacao ou cobranca pendente vencida."""

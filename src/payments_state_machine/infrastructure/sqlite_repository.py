@@ -76,9 +76,7 @@ class SQLitePaymentRepository:
 
     def list_payments(self) -> list[Payment]:
         with self._lock:
-            rows = self._connection.execute(
-                "SELECT * FROM payments ORDER BY payment_id"
-            ).fetchall()
+            rows = self._connection.execute("SELECT * FROM payments ORDER BY payment_id").fetchall()
         return [_row_to_payment(row) for row in rows]
 
     def add(self, payment: Payment) -> bool:

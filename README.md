@@ -112,7 +112,7 @@ docker run --rm -v "%cd%":/data loja01-payments --db /data/payments.db list
 pytest
 ```
 
-- **126 testes**, **90,87% de cobertura** (gate de 90%).
+- **126 testes**, **90,99% de cobertura** (gate de 90%).
 - **Tabela exaustiva**: para cada método e status, todas as ações são testadas —
   permitidas executam, proibidas levantam `InvalidTransitionError`.
 - Integração com SQLite real (arquivo temporário), idempotência atômica, lock otimista,

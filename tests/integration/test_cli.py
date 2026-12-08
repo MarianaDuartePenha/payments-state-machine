@@ -79,9 +79,7 @@ def test_cli_pix_settle_and_boleto_close(tmp_path: Path, capsys: object) -> None
     assert code == 0
     assert pix["status"] == "pending"  # type: ignore[index]
 
-    code, settled = _run(
-        db, capsys, "settle", "--payment-id", "pix_1", "--key", "ks"
-    )
+    code, settled = _run(db, capsys, "settle", "--payment-id", "pix_1", "--key", "ks")
     assert code == 0
     assert settled["status"] == "captured"  # type: ignore[index]
 
@@ -101,9 +99,7 @@ def test_cli_pix_settle_and_boleto_close(tmp_path: Path, capsys: object) -> None
     assert code == 0
     assert boleto["status"] == "pending"  # type: ignore[index]
 
-    code, closed = _run(
-        db, capsys, "close", "--payment-id", "bol_1", "--key", "kc"
-    )
+    code, closed = _run(db, capsys, "close", "--payment-id", "bol_1", "--key", "kc")
     assert code == 0
     assert closed["status"] == "closed"  # type: ignore[index]
 
@@ -142,9 +138,7 @@ def test_cli_void_and_chargeback(tmp_path: Path, capsys: object) -> None:
         "1",
     )
     _run(db, capsys, "capture", "--payment-id", "pay_b", "--key", "kcap", "--amount", "1000")
-    code, chargeback = _run(
-        db, capsys, "chargeback", "--payment-id", "pay_b", "--key", "kcb"
-    )
+    code, chargeback = _run(db, capsys, "chargeback", "--payment-id", "pay_b", "--key", "kcb")
     assert code == 0
     assert chargeback["status"] == "chargeback"  # type: ignore[index]
 
